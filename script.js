@@ -315,7 +315,7 @@ async function cloudStart() {
 
     loginKnopf.addEventListener("click", () => {
       auth.signInWithPopup(fbAuth, new auth.GoogleAuthProvider())
-        .catch(() => status("Anmeldung abgebrochen"));
+        .catch(e => status("Fehler: " + (e.code || e.message)));
     });
     logoutKnopf.addEventListener("click", () => {
       auth.signOut(fbAuth);
