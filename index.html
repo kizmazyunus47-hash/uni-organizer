@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uni Organizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="logo">U</span>
+        <div>
+          <strong>Uni Organizer</strong>
+          <span class="brand-sub">Semesterplanung</span>
+        </div>
+      </div>
+      <span class="datum-heute" id="datum-heute"></span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ÜBERSICHT -->
+    <section class="stats" aria-label="Übersicht">
+      <div class="stat">
+        <span class="stat-label">Nächster Termin</span>
+        <strong class="stat-wert" id="stat-termin">–</strong>
+        <span class="stat-sub" id="stat-termin-sub"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Offene Aufgaben</span>
+        <strong class="stat-wert" id="stat-offen">0</strong>
+        <span class="stat-sub" id="stat-fortschritt"></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Überfällig</span>
+        <strong class="stat-wert" id="stat-ueberfaellig">0</strong>
+        <span class="stat-sub">Aufgaben mit abgelaufener Frist</span>
+      </div>
+    </section>
+
+    <main>
+      <!-- KALENDER -->
+      <section class="card" aria-label="Kalender">
+        <div class="kopf">
+          <h2 id="monat-titel"></h2>
+          <div class="nav">
+            <button id="zurueck" class="icon-btn" aria-label="Vorheriger Monat">&#8249;</button>
+            <button id="heute-btn" class="text-btn">Heute</button>
+            <button id="weiter" class="icon-btn" aria-label="Nächster Monat">&#8250;</button>
+          </div>
+        </div>
+        <div class="wochentage">
+          <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+        </div>
+        <div id="tage"></div>
+        <p class="legende">
+          <span><i class="punkt klausur"></i>Klausur</span>
+          <span><i class="punkt abgabe"></i>Abgabe</span>
+          <span><i class="punkt vorlesung"></i>Vorlesung</span>
+          <span><i class="punkt sonstiges"></i>Sonstiges</span>
+        </p>
+
+        <div class="trenner"></div>
+
+        <h3 id="tag-titel"></h3>
+        <ul id="tag-liste"></ul>
+
+        <form id="termin-form" class="form">
+          <label class="breit">Neuer Termin
+            <input id="termin-titel" placeholder="z. B. Klausur Datenbanken" required>
+          </label>
+          <label>Datum
+            <input id="termin-datum" type="date" required>
+          </label>
+          <label>Art
+            <select id="termin-art">
+              <option value="klausur">Klausur</option>
+              <option value="abgabe">Abgabe</option>
+              <option value="vorlesung" selected>Vorlesung</option>
+              <option value="sonstiges">Sonstiges</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Termin speichern</button>
+        </form>
+      </section>
+
+      <!-- AUFGABEN -->
+      <section class="card" aria-label="Aufgaben">
+        <div class="kopf">
+          <h2>Aufgaben</h2>
+          <span class="fortschritt-text" id="fortschritt"></span>
+        </div>
+        <div class="balken"><div id="balken-fuellung"></div></div>
+        <ul id="aufgaben-liste"></ul>
+
+        <form id="aufgaben-form" class="form">
+          <label class="breit">Neue Aufgabe
+            <input id="aufgabe-titel" placeholder="z. B. Kapitel 3 zusammenfassen" required>
+          </label>
+          <label class="breit">Fällig am (optional)
+            <input id="aufgabe-datum" type="date">
+          </label>
+          <button type="submit" class="primary">Aufgabe hinzufügen</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>Deine Daten werden nur in diesem Browser gespeichert.</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

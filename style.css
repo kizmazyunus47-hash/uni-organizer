@@ -1,0 +1,177 @@
+/* ===== Farben (hell und dunkel) ===== */
+:root {
+  --bg: #f5f7fa;
+  --karte: #ffffff;
+  --text: #0f172a;
+  --text-leise: #64748b;
+  --linie: #e2e8f0;
+  --flaeche: #f1f5f9;
+  --akzent: #1d4ed8;
+  --akzent-text: #ffffff;
+  --akzent-hell: #e0e9fd;
+  --klausur: #dc2626;  --klausur-hell: #fee2e2; --klausur-text: #991b1b;
+  --abgabe: #d97706;   --abgabe-hell: #fef3c7;  --abgabe-text: #92400e;
+  --vorlesung: #2563eb; --vorlesung-hell: #dbeafe; --vorlesung-text: #1e40af;
+  --sonstiges: #0d9488; --sonstiges-hell: #ccfbf1; --sonstiges-text: #115e59;
+  --schatten: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220; --karte: #121b2d; --text: #e5ebf5; --text-leise: #93a1b8;
+    --linie: #243049; --flaeche: #1a2540;
+    --akzent: #6ea0ff; --akzent-text: #0b1220; --akzent-hell: #1c2c52;
+    --klausur: #f87171; --klausur-hell: #3a1c22; --klausur-text: #fca5a5;
+    --abgabe: #fbbf24; --abgabe-hell: #36290f; --abgabe-text: #fcd34d;
+    --vorlesung: #6ea0ff; --vorlesung-hell: #1c2c52; --vorlesung-text: #a9c5ff;
+    --sonstiges: #2dd4bf; --sonstiges-hell: #0f3330; --sonstiges-text: #7ee8d8;
+    --schatten: none;
+  }
+}
+
+/* ===== Grundlagen ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+h2, h3 { margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: .95rem; margin-bottom: 10px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+
+/* ===== Kopfleiste ===== */
+.topbar { background: var(--karte); border-bottom: 1px solid var(--linie); }
+.topbar-inner {
+  max-width: 1160px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand strong { display: block; font-size: 1rem; line-height: 1.2; }
+.brand-sub { font-size: .78rem; color: var(--text-leise); }
+.logo {
+  width: 36px; height: 36px; border-radius: 9px; background: var(--akzent); color: var(--akzent-text);
+  display: grid; place-items: center; font-weight: 700;
+}
+.datum-heute { font-size: .85rem; color: var(--text-leise); text-align: right; }
+
+.container { max-width: 1160px; margin: 0 auto; padding: 20px; }
+
+/* ===== Übersichtskarten ===== */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.stat {
+  background: var(--karte); border: 1px solid var(--linie); border-radius: 12px;
+  box-shadow: var(--schatten); padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.stat-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-leise); font-weight: 500; }
+.stat-wert { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.stat-sub { font-size: .82rem; color: var(--text-leise); }
+
+/* ===== Layout ===== */
+main { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.card {
+  background: var(--karte); border: 1px solid var(--linie); border-radius: 12px;
+  box-shadow: var(--schatten); padding: 20px; min-width: 0;
+}
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.trenner { height: 1px; background: var(--linie); margin: 20px 0 16px; }
+
+/* ===== Kalender ===== */
+.nav { display: flex; gap: 6px; }
+.icon-btn, .text-btn {
+  background: var(--karte); border: 1px solid var(--linie); border-radius: 8px;
+  height: 34px; cursor: pointer; color: var(--text);
+}
+.icon-btn { width: 34px; font-size: 1.2rem; line-height: 1; }
+.text-btn { padding: 0 14px; font-size: .88rem; font-weight: 500; }
+.icon-btn:hover, .text-btn:hover { background: var(--flaeche); }
+
+.wochentage, #tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.wochentage span { text-align: center; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-leise); padding-bottom: 6px; font-weight: 500; }
+
+.tag {
+  min-height: 78px; background: var(--karte); border: 1px solid var(--linie); border-radius: 8px;
+  padding: 6px; cursor: pointer; font-size: .82rem; font-weight: 500; text-align: left; overflow: hidden;
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.tag:hover { border-color: var(--akzent); }
+.tag.anderer-monat { background: transparent; color: var(--text-leise); opacity: .55; }
+.tag.heute { color: var(--akzent); font-weight: 700; }
+.tag.ausgewaehlt { background: var(--akzent-hell); border-color: var(--akzent); }
+.tag small {
+  display: block; font-size: .68rem; font-weight: 500; line-height: 1.3; border-radius: 4px; padding: 1px 5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid;
+}
+.tag small.klausur   { background: var(--klausur-hell);   color: var(--klausur-text);   border-color: var(--klausur); }
+.tag small.abgabe    { background: var(--abgabe-hell);    color: var(--abgabe-text);    border-color: var(--abgabe); }
+.tag small.vorlesung { background: var(--vorlesung-hell); color: var(--vorlesung-text); border-color: var(--vorlesung); }
+.tag small.sonstiges { background: var(--sonstiges-hell); color: var(--sonstiges-text); border-color: var(--sonstiges); }
+
+.legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: .8rem; color: var(--text-leise); }
+.punkt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; flex: none; }
+.punkt.klausur { background: var(--klausur); }
+.punkt.abgabe { background: var(--abgabe); }
+.punkt.vorlesung { background: var(--vorlesung); }
+.punkt.sonstiges { background: var(--sonstiges); }
+
+@media (max-width: 560px) {
+  .tag { min-height: 52px; padding: 4px; }
+  .tag small { font-size: 0; height: 5px; padding: 0; border-left: 0; }
+  .tag small.klausur { background: var(--klausur); }
+  .tag small.abgabe { background: var(--abgabe); }
+  .tag small.vorlesung { background: var(--vorlesung); }
+  .tag small.sonstiges { background: var(--sonstiges); }
+}
+
+/* ===== Listen ===== */
+ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+li {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  border: 1px solid var(--linie); border-radius: 8px; padding: 10px 12px; background: var(--karte);
+}
+li.leer { color: var(--text-leise); border-style: dashed; justify-content: center; }
+li .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+li.erledigt .text { text-decoration: line-through; color: var(--text-leise); }
+li.ueberfaellig .datum { color: var(--klausur); font-weight: 600; }
+.datum { font-size: .8rem; color: var(--text-leise); white-space: nowrap; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--akzent); flex: none; }
+.loeschen { background: none; border: none; color: var(--text-leise); font-size: 1.2rem; line-height: 1; padding: 2px 6px; border-radius: 6px; cursor: pointer; }
+.loeschen:hover { color: var(--klausur); background: var(--flaeche); }
+
+/* ===== Fortschritt ===== */
+.fortschritt-text { font-size: .82rem; color: var(--text-leise); }
+.balken { height: 6px; border-radius: 3px; background: var(--flaeche); overflow: hidden; margin-bottom: 14px; }
+.balken div { height: 100%; width: 0; background: var(--akzent); border-radius: 3px; transition: width .3s; }
+
+/* ===== Formulare ===== */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.form .breit, .form .primary { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 5px; font-size: .8rem; font-weight: 500; color: var(--text-leise); min-width: 0; }
+input, select {
+  width: 100%; min-width: 0; height: 40px; padding: 0 12px; background: var(--karte);
+  border: 1px solid var(--linie); border-radius: 8px; color: var(--text); font-weight: 400;
+}
+input::placeholder { color: var(--text-leise); opacity: .7; }
+.primary {
+  height: 42px; border: 0; border-radius: 8px; background: var(--akzent); color: var(--akzent-text);
+  font-weight: 600; cursor: pointer;
+}
+.primary:hover { filter: brightness(1.08); }
+
+footer { text-align: center; color: var(--text-leise); font-size: .8rem; margin-top: 24px; }
+
+/* ===== Handy ===== */
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr; gap: 10px; }
+  .container { padding: 14px; }
+  .card { padding: 16px; }
+  .datum-heute { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
