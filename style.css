@@ -57,7 +57,11 @@ button, input, select { font: inherit; color: inherit; }
   width: 36px; height: 36px; border-radius: 9px; background: var(--akzent); color: var(--akzent-text);
   display: grid; place-items: center; font-weight: 700;
 }
+.konto { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .datum-heute { font-size: .85rem; color: var(--text-leise); text-align: right; }
+.sync-status { font-size: .8rem; color: var(--text-leise); }
+[hidden] { display: none !important; }
+.text-btn:disabled { opacity: .5; cursor: not-allowed; }
 
 .container { max-width: 1160px; margin: 0 auto; padding: 20px; }
 
@@ -173,5 +177,6 @@ footer { text-align: center; color: var(--text-leise); font-size: .8rem; margin-
   .container { padding: 14px; }
   .card { padding: 16px; }
   .datum-heute { display: none; }
+  .topbar-inner { padding: 12px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

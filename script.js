@@ -17,9 +17,13 @@ function schoen(text) {
 let termine = JSON.parse(localStorage.getItem("termine") || "[]");
 let aufgaben = JSON.parse(localStorage.getItem("aufgaben") || "[]");
 
-function speichern() {
+function lokalSpeichern() {
   localStorage.setItem("termine", JSON.stringify(termine));
   localStorage.setItem("aufgaben", JSON.stringify(aufgaben));
+}
+function speichern() {
+  lokalSpeichern();
+  cloudSpeichern(); // nur aktiv, wenn angemeldet
 }
 
 // ---------- Zustand ----------
@@ -227,8 +231,123 @@ document.getElementById("aufgaben-form").addEventListener("submit", e => {
   alles();
 });
 
+// ---------- Cloud-Sync mit Firebase (Anmeldung + Datenbank) ----------
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA1I7Z2-yC4sZxsyz_WtP-kekXVf2SCT78",
+  authDomain: "uni-orgi.firebaseapp.com",
+  projectId: "uni-orgi",
+  storageBucket: "uni-orgi.firebasestorage.app",
+  messagingSenderId: "1057956628297",
+  appId: "1:1057956628297:web:44f30f6b3a8dcadc1bbc98"
+};
+const FB = "https://www.gstatic.com/firebasejs/10.14.1/";
+
+let nutzer = null;      // angemeldeter Nutzer (oder null)
+let cloud = null;       // Firebase-Funktionen, sobald geladen
+let abmelden = null;    // Funktion zum Beenden des Live-Abgleichs
+let ersterAbgleich = true;
+
+function status(text) { document.getElementById("sync-status").textContent = text; }
+
+function dokument() {
+  return cloud.doc(cloud.db, "users", nutzer.uid, "data", "main");
+}
+
+function cloudSpeichern() {
+  if (!nutzer || !cloud) return;
+  status("Speichert …");
+  cloud.setDoc(dokument(), { termine: termine, aufgaben: aufgaben, geaendert: Date.now() })
+    .then(() => status("Synchronisiert"))
+    .catch(() => status("Sync-Fehler"));
+}
+
+// Cloud-Daten und lokale Daten zusammenführen (nichts geht verloren)
+function zusammenfuehren(cloudListe, lokalListe, schluessel) {
+  const ergebnis = [...cloudListe];
+  const vorhanden = new Set(cloudListe.map(schluessel));
+  lokalListe.forEach(x => { if (!vorhanden.has(schluessel(x))) ergebnis.push(x); });
+  return ergebnis;
+}
+
+function liveAbgleichStarten() {
+  ersterAbgleich = true;
+  abmelden = cloud.onSnapshot(dokument(), snap => {
+    const daten = snap.exists() ? snap.data() : null;
+
+    if (ersterAbgleich) {
+      ersterAbgleich = false;
+      if (!daten) {                 // neues Konto: lokale Daten hochladen
+        cloudSpeichern();
+        return;
+      }
+      const t = zusammenfuehren(daten.termine || [], termine, x => x.titel + "|" + x.datum + "|" + x.art);
+      const a = zusammenfuehren(daten.aufgaben || [], aufgaben, x => x.titel + "|" + x.datum);
+      const geaendert = t.length !== (daten.termine || []).length || a.length !== (daten.aufgaben || []).length;
+      termine = t; aufgaben = a;
+      lokalSpeichern(); alles();
+      if (geaendert) cloudSpeichern(); else status("Synchronisiert");
+      return;
+    }
+
+    if (snap.metadata.hasPendingWrites) return; // eigene Änderung, schon angezeigt
+    termine = daten ? (daten.termine || []) : [];
+    aufgaben = daten ? (daten.aufgaben || []) : [];
+    lokalSpeichern(); alles();
+    status("Synchronisiert");
+  }, () => status("Sync-Fehler"));
+}
+
+async function cloudStart() {
+  const loginKnopf = document.getElementById("login-btn");
+  const logoutKnopf = document.getElementById("logout-btn");
+  try {
+    const [app, auth, store] = await Promise.all([
+      import(FB + "firebase-app.js"),
+      import(FB + "firebase-auth.js"),
+      import(FB + "firebase-firestore.js")
+    ]);
+    const fbApp = app.initializeApp(FIREBASE_CONFIG);
+    const fbAuth = auth.getAuth(fbApp);
+    cloud = {
+      db: store.getFirestore(fbApp),
+      doc: store.doc, setDoc: store.setDoc, onSnapshot: store.onSnapshot
+    };
+
+    loginKnopf.addEventListener("click", () => {
+      auth.signInWithPopup(fbAuth, new auth.GoogleAuthProvider())
+        .catch(() => status("Anmeldung abgebrochen"));
+    });
+    logoutKnopf.addEventListener("click", () => {
+      auth.signOut(fbAuth);
+    });
+
+    auth.onAuthStateChanged(fbAuth, user => {
+      if (abmelden) { abmelden(); abmelden = null; }
+      const warAngemeldet = nutzer !== null;
+      nutzer = user;
+      loginKnopf.hidden = !!user;
+      logoutKnopf.hidden = !user;
+      if (user) {
+        document.getElementById("fuss").textContent = "Angemeldet als " + (user.email || "Nutzer") + ". Deine Daten werden online gesichert.";
+        liveAbgleichStarten();
+      } else {
+        status("");
+        document.getElementById("fuss").textContent = "Nicht angemeldet: Daten nur in diesem Browser gespeichert.";
+        if (warAngemeldet) {        // beim Abmelden lokale Kopie entfernen
+          termine = []; aufgaben = [];
+          lokalSpeichern(); alles();
+        }
+      }
+    });
+  } catch (e) {
+    loginKnopf.disabled = true;
+    status("Sync nicht verfügbar");
+  }
+}
+
 // ---------- Start ----------
 document.getElementById("termin-datum").value = heuteText;
 document.getElementById("datum-heute").textContent =
   heute.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 alles();
+cloudStart();

@@ -19,7 +19,12 @@
           <span class="brand-sub">Semesterplanung</span>
         </div>
       </div>
-      <span class="datum-heute" id="datum-heute"></span>
+      <div class="konto">
+        <span class="datum-heute" id="datum-heute"></span>
+        <span class="sync-status" id="sync-status" role="status"></span>
+        <button id="login-btn" class="text-btn">Mit Google anmelden</button>
+        <button id="logout-btn" class="text-btn" hidden>Abmelden</button>
+      </div>
     </div>
   </header>
 
@@ -110,7 +115,7 @@
       </section>
     </main>
 
-    <footer>Deine Daten werden nur in diesem Browser gespeichert.</footer>
+    <footer id="fuss">Nicht angemeldet: Daten nur in diesem Browser gespeichert.</footer>
   </div>
 
   <script src="script.js"></script>
